@@ -1,0 +1,154 @@
+{
+  "source": "https://tools.openepcis.io/api/generate/event-hash/document?prehash=true",
+  "fetched_at": "2026-12-18",
+  "note": "5+ sự kiện từ lab_flow_pharma, gồm ObjectEvent/AggregationEvent/ILMD tiếng Việt",
+  "doc": {
+    "@context": [
+      "https://ref.gs1.org/standards/epcis/2.0.0/epcis-context.jsonld"
+    ],
+    "type": "EPCISDocument",
+    "schemaVersion": "2.0",
+    "creationDate": "2026-12-18T00:00:00Z",
+    "epcisBody": {
+      "eventList": [
+        {
+          "type": "ObjectEvent",
+          "eventTime": "2026-11-18T08:00:00.000+07:00",
+          "eventTimeZoneOffset": "+07:00",
+          "action": "ADD",
+          "bizStep": "commissioning",
+          "disposition": "active",
+          "epcList": [
+            "urn:epc:id:sgtin:8938505.001234.SN1001",
+            "urn:epc:id:sgtin:8938505.001234.SN1002",
+            "urn:epc:id:sgtin:8938505.001234.SN1003",
+            "urn:epc:id:sgtin:8938505.001234.SN1004"
+          ],
+          "readPoint": {
+            "id": "urn:epc:id:sgln:8938505.00001.0"
+          },
+          "bizLocation": {
+            "id": "urn:epc:id:sgln:8938505.00001.0"
+          },
+          "ilmd": {
+            "cbvmda:lotNumber": "LOT2611B",
+            "cbvmda:itemExpirationDate": "2028-11-30"
+          }
+        },
+        {
+          "type": "AggregationEvent",
+          "eventTime": "2026-11-18T10:00:00.000+07:00",
+          "eventTimeZoneOffset": "+07:00",
+          "action": "ADD",
+          "bizStep": "packing",
+          "disposition": "in_progress",
+          "parentID": "urn:epc:id:sscc:8938505.1000000011",
+          "childEPCs": [
+            "urn:epc:id:sgtin:8938505.001234.SN1001",
+            "urn:epc:id:sgtin:8938505.001234.SN1002",
+            "urn:epc:id:sgtin:8938505.001234.SN1003",
+            "urn:epc:id:sgtin:8938505.001234.SN1004"
+          ],
+          "readPoint": {
+            "id": "urn:epc:id:sgln:8938505.00001.0"
+          },
+          "bizLocation": {
+            "id": "urn:epc:id:sgln:8938505.00001.0"
+          }
+        },
+        {
+          "type": "ObjectEvent",
+          "eventTime": "2026-11-18T14:00:00.000+07:00",
+          "eventTimeZoneOffset": "+07:00",
+          "action": "OBSERVE",
+          "bizStep": "shipping",
+          "disposition": "in_transit",
+          "epcList": [
+            "urn:epc:id:sscc:8938505.1000000011"
+          ],
+          "readPoint": {
+            "id": "urn:epc:id:sgln:8938505.00001.0"
+          },
+          "bizTransactionList": [
+            {
+              "type": "desadv",
+              "bizTransaction": "urn:epc:id:gdti:8938505.00001.DN2611"
+            }
+          ],
+          "sourceList": [
+            {
+              "type": "owning_party",
+              "source": "urn:epc:id:sgln:8938505.00001.0"
+            }
+          ],
+          "destinationList": [
+            {
+              "type": "owning_party",
+              "destination": "urn:epc:id:sgln:8938600.00001.0"
+            }
+          ]
+        },
+        {
+          "type": "ObjectEvent",
+          "eventTime": "2026-11-19T09:00:00.000+07:00",
+          "eventTimeZoneOffset": "+07:00",
+          "action": "OBSERVE",
+          "bizStep": "receiving",
+          "disposition": "in_progress",
+          "epcList": [
+            "urn:epc:id:sscc:8938505.1000000011"
+          ],
+          "readPoint": {
+            "id": "urn:epc:id:sgln:8938600.00001.0"
+          },
+          "bizLocation": {
+            "id": "urn:epc:id:sgln:8938600.00001.0"
+          }
+        },
+        {
+          "type": "AggregationEvent",
+          "eventTime": "2026-11-19T10:00:00.000+07:00",
+          "eventTimeZoneOffset": "+07:00",
+          "action": "DELETE",
+          "bizStep": "unpacking",
+          "disposition": "in_progress",
+          "parentID": "urn:epc:id:sscc:8938505.1000000011",
+          "childEPCs": [
+            "urn:epc:id:sgtin:8938505.001234.SN1001",
+            "urn:epc:id:sgtin:8938505.001234.SN1002",
+            "urn:epc:id:sgtin:8938505.001234.SN1003",
+            "urn:epc:id:sgtin:8938505.001234.SN1004"
+          ],
+          "readPoint": {
+            "id": "urn:epc:id:sgln:8938600.00001.0"
+          },
+          "bizLocation": {
+            "id": "urn:epc:id:sgln:8938600.00001.0"
+          }
+        }
+      ]
+    }
+  },
+  "result": [
+    {
+      "sha-256": "ni:///sha-256;8dc18c5b223ce1f04eb867c51da0160f70b60458346c11ce905a037855a9787a?ver=CBV2.0",
+      "prehash": "eventType=ObjectEventeventTime=2026-11-18T01:00:00.000ZeventTimeZoneOffset=+07:00epcListepc=https://id.gs1.org/01/08938505012346/21/SN1001epc=https://id.gs1.org/01/08938505012346/21/SN1002epc=https://id.gs1.org/01/08938505012346/21/SN1003epc=https://id.gs1.org/01/08938505012346/21/SN1004action=ADDbizStep=https://ref.gs1.org/cbv/BizStep-commissioningdisposition=https://ref.gs1.org/cbv/Disp-activereadPointid=https://id.gs1.org/414/8938505000015bizLocationid=https://id.gs1.org/414/8938505000015ilmd{urn:epcglobal:cbv:mda}itemExpirationDate=2028-11-30{urn:epcglobal:cbv:mda}lotNumber=LOT2611B"
+    },
+    {
+      "sha-256": "ni:///sha-256;a2aa48bb52f81226d0e007cb3fb2f34890771e28643e577feaf81450478c9ab5?ver=CBV2.0",
+      "prehash": "eventType=AggregationEventeventTime=2026-11-18T03:00:00.000ZeventTimeZoneOffset=+07:00parentID=https://id.gs1.org/00/189385050000000111childEPCsepc=https://id.gs1.org/01/08938505012346/21/SN1001epc=https://id.gs1.org/01/08938505012346/21/SN1002epc=https://id.gs1.org/01/08938505012346/21/SN1003epc=https://id.gs1.org/01/08938505012346/21/SN1004action=ADDbizStep=https://ref.gs1.org/cbv/BizStep-packingdisposition=https://ref.gs1.org/cbv/Disp-in_progressreadPointid=https://id.gs1.org/414/8938505000015bizLocationid=https://id.gs1.org/414/8938505000015"
+    },
+    {
+      "sha-256": "ni:///sha-256;a1ad401fd5a7123af066e9ee5de149c0e69e3144cf6d3e450adc1fa51c01e733?ver=CBV2.0",
+      "prehash": "eventType=ObjectEventeventTime=2026-11-18T07:00:00.000ZeventTimeZoneOffset=+07:00epcListepc=https://id.gs1.org/00/189385050000000111action=OBSERVEbizStep=https://ref.gs1.org/cbv/BizStep-shippingdisposition=https://ref.gs1.org/cbv/Disp-in_transitreadPointid=https://id.gs1.org/414/8938505000015bizTransactionListtype=https://ref.gs1.org/cbv/BTT-desadvbizTransaction=https://id.gs1.org/253/8938505000015DN2611sourceListtype=https://ref.gs1.org/cbv/SDT-owning_partysource=https://id.gs1.org/414/8938505000015destinationListtype=https://ref.gs1.org/cbv/SDT-owning_partydestination=https://id.gs1.org/414/8938600000019"
+    },
+    {
+      "sha-256": "ni:///sha-256;279cbf057bb4e9e7389b836c733b6a717c20816dbce718033d6e9a6d871a8bda?ver=CBV2.0",
+      "prehash": "eventType=ObjectEventeventTime=2026-11-19T02:00:00.000ZeventTimeZoneOffset=+07:00epcListepc=https://id.gs1.org/00/189385050000000111action=OBSERVEbizStep=https://ref.gs1.org/cbv/BizStep-receivingdisposition=https://ref.gs1.org/cbv/Disp-in_progressreadPointid=https://id.gs1.org/414/8938600000019bizLocationid=https://id.gs1.org/414/8938600000019"
+    },
+    {
+      "sha-256": "ni:///sha-256;45281420ea6462a1ea4618cc760991ad553a2ef0f571a75b2f07cf39a8e29554?ver=CBV2.0",
+      "prehash": "eventType=AggregationEventeventTime=2026-11-19T03:00:00.000ZeventTimeZoneOffset=+07:00parentID=https://id.gs1.org/00/189385050000000111childEPCsepc=https://id.gs1.org/01/08938505012346/21/SN1001epc=https://id.gs1.org/01/08938505012346/21/SN1002epc=https://id.gs1.org/01/08938505012346/21/SN1003epc=https://id.gs1.org/01/08938505012346/21/SN1004action=DELETEbizStep=https://ref.gs1.org/cbv/BizStep-unpackingdisposition=https://ref.gs1.org/cbv/Disp-in_progressreadPointid=https://id.gs1.org/414/8938600000019bizLocationid=https://id.gs1.org/414/8938600000019"
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "@context": "https://ref.gs1.org/standards/epcis/2.0.0/epcis-context.jsonld",
+  "type": "EPCISDocument",
+  "schemaVersion": "2.0",
+  "creationDate": "2026-11-22T17:00:00.000+07:00",
+  "epcisBody": {
+    "eventList": [
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-11-18T08:00:00.000+07:00",
+        "eventTimeZoneOffset": "+07:00",
+        "action": "ADD",
+        "bizStep": "commissioning",
+        "disposition": "active",
+        "epcList": [
+          "urn:epc:id:sgtin:8938505.001234.SN1001",
+          "urn:epc:id:sgtin:8938505.001234.SN1002",
+          "urn:epc:id:sgtin:8938505.001234.SN1003",
+          "urn:epc:id:sgtin:8938505.001234.SN1004"
+        ],
+        "readPoint": {
+          "id": "urn:epc:id:sgln:8938505.00001.0"
+        },
+        "bizLocation": {
+          "id": "urn:epc:id:sgln:8938505.00001.0"
+        },
+        "ilmd": {
+          "cbvmda:lotNumber": "LOT2611B",
+          "cbvmda:itemExpirationDate": "2028-11-30"
+        }
+      },
+      {
+        "type": "AggregationEvent",
+        "eventTime": "2026-11-18T10:00:00.000+07:00",
+        "eventTimeZoneOffset": "+07:00",
+        "action": "ADD",
+        "bizStep": "packing",
+        "disposition": "in_progress",
+        "parentID": "urn:epc:id:sscc:8938505.1000000011",
+        "childEPCs": [
+          "urn:epc:id:sgtin:8938505.001234.SN1001",
+          "urn:epc:id:sgtin:8938505.001234.SN1002",
+          "urn:epc:id:sgtin:8938505.001234.SN1003",
+          "urn:epc:id:sgtin:8938505.001234.SN1004"
+        ],
+        "readPoint": {
+          "id": "urn:epc:id:sgln:8938505.00001.0"
+        },
+        "bizLocation": {
+          "id": "urn:epc:id:sgln:8938505.00001.0"
+        }
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-11-18T14:00:00.000+07:00",
+        "eventTimeZoneOffset": "+07:00",
+        "action": "OBSERVE",
+        "bizStep": "shipping",
+        "disposition": "in_transit",
+        "epcList": [
+          "urn:epc:id:sscc:8938505.1000000011"
+        ],
+        "readPoint": {
+          "id": "urn:epc:id:sgln:8938505.00001.0"
+        },
+        "bizTransactionList": [
+          {
+            "type": "desadv",
+            "bizTransaction": "urn:epc:id:gdti:8938505.00001.DN2611"
+          }
+        ],
+        "sourceList": [
+          {
+            "type": "owning_party",
+            "source": "urn:epc:id:sgln:8938505.00001.0"
+          }
+        ],
+        "destinationList": [
+          {
+            "type": "owning_party",
+            "destination": "urn:epc:id:sgln:8938600.00001.0"
+          }
+        ]
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-11-19T09:00:00.000+07:00",
+        "eventTimeZoneOffset": "+07:00",
+        "action": "OBSERVE",
+        "bizStep": "receiving",
+        "disposition": "in_progress",
+        "epcList": [
+          "urn:epc:id:sscc:8938505.1000000011"
+        ],
+        "readPoint": {
+          "id": "urn:epc:id:sgln:8938600.00001.0"
+        },
+        "bizLocation": {
+          "id": "urn:epc:id:sgln:8938600.00001.0"
+        }
+      },
+      {
+        "type": "AggregationEvent",
+        "eventTime": "2026-11-19T10:00:00.000+07:00",
+        "eventTimeZoneOffset": "+07:00",
+        "action": "DELETE",
+        "bizStep": "unpacking",
+        "disposition": "in_progress",
+        "parentID": "urn:epc:id:sscc:8938505.1000000011",
+        "childEPCs": [
+          "urn:epc:id:sgtin:8938505.001234.SN1001",
+          "urn:epc:id:sgtin:8938505.001234.SN1002",
+          "urn:epc:id:sgtin:8938505.001234.SN1003",
+          "urn:epc:id:sgtin:8938505.001234.SN1004"
+        ],
+        "readPoint": {
+          "id": "urn:epc:id:sgln:8938600.00001.0"
+        },
+        "bizLocation": {
+          "id": "urn:epc:id:sgln:8938600.00001.0"
+        }
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-11-20T09:00:00.000+07:00",
+        "eventTimeZoneOffset": "+07:00",
+        "action": "OBSERVE",
+        "bizStep": "shipping",
+        "disposition": "in_transit",
+        "epcList": [
+          "urn:epc:id:sgtin:8938505.001234.SN1001",
+          "urn:epc:id:sgtin:8938505.001234.SN1002"
+        ],
+        "readPoint": {
+          "id": "urn:epc:id:sgln:8938600.00001.0"
+        },
+        "sourceList": [
+          {
+            "type": "owning_party",
+            "source": "urn:epc:id:sgln:8938600.00001.0"
+          }
+        ],
+        "destinationList": [
+          {
+            "type": "owning_party",
+            "destination": "urn:epc:id:sgln:8938700.00001.0"
+          }
+        ]
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-11-20T15:00:00.000+07:00",
+        "eventTimeZoneOffset": "+07:00",
+        "action": "OBSERVE",
+        "bizStep": "receiving",
+        "disposition": "in_progress",
+        "epcList": [
+          "urn:epc:id:sgtin:8938505.001234.SN1001",
+          "urn:epc:id:sgtin:8938505.001234.SN1002"
+        ],
+        "readPoint": {
+          "id": "urn:epc:id:sgln:8938700.00001.0"
+        },
+        "bizLocation": {
+          "id": "urn:epc:id:sgln:8938700.00001.0"
+        }
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-11-21T11:00:00.000+07:00",
+        "eventTimeZoneOffset": "+07:00",
+        "action": "OBSERVE",
+        "bizStep": "dispensing",
+        "disposition": "dispensed",
+        "epcList": [
+          "urn:epc:id:sgtin:8938505.001234.SN1001"
+        ],
+        "readPoint": {
+          "id": "urn:epc:id:sgln:8938700.00001.0"
+        },
+        "bizLocation": {
+          "id": "urn:epc:id:sgln:8938700.00001.0"
+        }
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-11-22T16:00:00.000+07:00",
+        "eventTimeZoneOffset": "+07:00",
+        "action": "OBSERVE",
+        "bizStep": "dispensing",
+        "disposition": "dispensed",
+        "epcList": [
+          "urn:epc:id:sgtin:8938505.001234.SN1001"
+        ],
+        "readPoint": {
+          "id": "urn:epc:id:sgln:8938800.00001.0"
+        },
+        "bizLocation": {
+          "id": "urn:epc:id:sgln:8938800.00001.0"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+artifacts
+deployments
+reference
+docs/hinh_2_7
+.env
+.DS_Store
+copy*
+*.pdf

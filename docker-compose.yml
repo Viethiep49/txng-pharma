@@ -1,0 +1,100 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: thuocthat
+      POSTGRES_USER: thuocthat
+      POSTGRES_PASSWORD: thuocthat
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U thuocthat -d thuocthat"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  anvil:
+    image: ghcr.io/foundry-rs/foundry:latest
+    entrypoint: ["anvil"]
+    command: ["--host", "0.0.0.0", "--port", "8545", "--chain-id", "31337",
+              "--block-time", "2", "--state", "/data/state.json", "--state-interval", "2"]
+    volumes:
+      - anvil_data:/data
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./docker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  eventhash:
+    image: ghcr.io/openepcis/event-hash-generator-service:latest
+    expose:
+      - "9000"
+
+  testdata-generator:
+    image: ghcr.io/openepcis/testdata-generator:0.9.4
+    ports:
+      - "8080:8080"
+
+  api:
+    build: .
+    command: ["python", "scripts/docker_api.py"]
+    environment:
+      CHAIN_RPC_URL: http://anvil:8545
+      PUBLIC_RPC_URL: http://localhost:8545
+      EVENT_HASH_URL: http://eventhash:9000
+      DATABASE_URL: postgresql://thuocthat:thuocthat@postgres:5432/thuocthat
+      API_KEY: ${API_KEY:-}
+      WEB_URL: ${WEB_URL:-http://localhost:3000}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      ANCHOR_INTERVAL_S: ${ANCHOR_INTERVAL_S:-30}
+      ESCALATION_MINUTES: ${ESCALATION_MINUTES:-10}
+      MQTT_HOST: mosquitto
+      MQTT_PORT: "1883"
+    ports:
+      - "8765:8765"
+    volumes:
+      - ./deployments:/app/deployments
+    depends_on:
+      postgres:
+        condition: service_healthy
+      anvil:
+        condition: service_started
+      mosquitto:
+        condition: service_started
+      eventhash:
+        condition: service_started
+
+  web:
+    build:
+      context: ./web
+      args:
+        BACKEND_URL: http://api:8765
+    environment:
+      BACKEND_URL: http://api:8765
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+  bridge:
+    build: .
+    command: ["python", "scripts/docker_bridge.py"]
+    environment:
+      CHAIN_RPC_URL: http://anvil:8545
+      EVENT_HASH_URL: http://eventhash:9000
+      DATABASE_URL: postgresql://thuocthat:thuocthat@postgres:5432/thuocthat
+      MQTT_HOST: mosquitto
+      MQTT_PORT: "1883"
+    volumes:
+      - ./deployments:/app/deployments
+    depends_on:
+      - anvil
+      - mosquitto
+      - postgres
+
+volumes:
+  pg_data:
+  anvil_data:

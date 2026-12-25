@@ -1,0 +1,25 @@
+{
+  "_note": "Danh mục MẪU cho POC. Mã công ty 8938505, 8938600, 8938700, 8938800 là mã tự đặt của lab, không phải mã doanh nghiệp thật. Tên thuốc, số đăng ký là giả định.",
+  "products": [
+    {
+      "gtin": "08938505012346",
+      "companyPrefix": "8938505",
+      "name": "Paracetamol 500 mg (mẫu)",
+      "activeIngredient": "Paracetamol",
+      "dosageForm": "Viên nén bao phim, hộp 10 vỉ x 10 viên",
+      "registrationNo": "VD-DEMO-0001",
+      "manufacturer": "Nhà máy dược A (mẫu)",
+      "coldChain": false
+    }
+  ],
+  "lots": [
+    { "gtin": "08938505012346", "lotNumber": "LOT2611A", "expiryDate": "2028-11-30", "productionDate": "2026-11-17" },
+    { "gtin": "08938505012346", "lotNumber": "LOT2611B", "expiryDate": "2028-11-30", "productionDate": "2026-11-18" }
+  ],
+  "locations": [
+    { "sgln": "urn:epc:id:sgln:8938505.00001.0", "name": "Nhà máy dược A (mẫu)", "type": "Factory", "licenseNo": "GMP-DEMO-A" },
+    { "sgln": "urn:epc:id:sgln:8938600.00001.0", "name": "Nhà phân phối B (mẫu)", "type": "Distributor", "licenseNo": "GDP-DEMO-B" },
+    { "sgln": "urn:epc:id:sgln:8938700.00001.0", "name": "Nhà thuốc C (mẫu)", "type": "Pharmacy", "licenseNo": "GPP-DEMO-C" },
+    { "sgln": "urn:epc:id:sgln:8938800.00001.0", "name": "Nhà thuốc D (mẫu)", "type": "Pharmacy", "licenseNo": "GPP-DEMO-D" }
+  ]
+}

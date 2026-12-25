@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-12-18T15:01:06.875763+00:00",
+  "note": "Dữ liệu mô phỏng, seed cố định; nhãn bất thường theo từng lượt quét.",
+  "seed": 20261218,
+  "normal_scans": 2000,
+  "total_scans": 2140,
+  "model": {
+    "type": "IsolationForest",
+    "n_estimators": 200,
+    "trained_on": "normal_scans_only",
+    "train_samples": 2000,
+    "threshold": 0.5555,
+    "score_quantile": 0.9
+  },
+  "rule_thresholds": {
+    "province_count_min_for_clone": 2,
+    "max_speed_kmh_for_clone": 300.0,
+    "max_speed_kmh_fast": 500.0,
+    "ip_distinct_serials_10m": 5,
+    "scan_count_24h": 5
+  },
+  "metrics_by_type": {
+    "ma_nhan_ban": {
+      "support": 50,
+      "tp": 50,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "do_ma": {
+      "support": 50,
+      "tp": 46,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.92,
+      "f1": 0.9583
+    },
+    "quet_don": {
+      "support": 40,
+      "tp": 36,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1": 0.9474
+    }
+  },
+  "overall": {
+    "tp": 132,
+    "fp": 0,
+    "fn": 8,
+    "precision": 1.0,
+    "recall": 0.9429,
+    "f1": 0.9706
+  },
+  "samples": {
+    "ma_nhan_ban": {
+      "code": "urn:epc:id:sgtin:8938505.001234.CLONE0000",
+      "at_utc": "2026-11-13T05:39:16.299818+00:00",
+      "score": 0.7619,
+      "reasons": [
+        "quét ở Hà Nội và TP. Hồ Chí Minh cách nhau 43 phút (1.588 km/h)"
+      ]
+    },
+    "do_ma": {
+      "code": "urn:epc:id:sgtin:8938505.001234.PROBE004",
+      "at_utc": "2026-11-19T03:00:40+00:00",
+      "score": 0.7553,
+      "reasons": [
+        "cùng IP 203.0.113.66 quét 5 serial khác nhau trong 10 phút"
+      ]
+    },
+    "quet_don": {
+      "code": "urn:epc:id:sgtin:8938505.001234.BURST001",
+      "at_utc": "2026-11-22T08:08:00+00:00",
+      "score": 0.7619,
+      "reasons": [
+        "serial bị quét 5 lần trong 24 giờ"
+      ]
+    }
+  }
+}

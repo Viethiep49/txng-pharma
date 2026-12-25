@@ -1,0 +1,54 @@
+# Danh sách cho phép: mặc định bỏ qua mọi thứ, chỉ đưa lên những gì liệt kê bên dưới.
+/*
+!/.gitignore
+!/.dockerignore
+!/.env.example
+!/.github/
+!/Dockerfile
+!/Makefile
+!/docker-compose.yml
+!/requirements.txt
+!/contracts/
+!/core/
+!/data/
+!/docker/
+!/frontend/
+!/iot/
+!/scripts/
+!/tests/
+!/web/
+
+# Chỉ một kết quả đo trên dữ liệu mô phỏng (test cần file này)
+!/artifacts/
+/artifacts/*
+!/artifacts/scan_ai_eval.json
+
+# Công cụ chỉ dùng nội bộ
+/scripts/kiem_trung_lap.py
+/scripts/xuat_dan_form.py
+/scripts/quay_video.py
+/scripts/video_fake_capture.py
+/scripts/seed_hanoi_video.py
+/scripts/video_cards/
+/web/e2e/quay_video.mjs
+
+# Bí mật, dữ liệu chạy và file sinh ra
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.db
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.next/
+*.tsbuildinfo
+/web/test-results/
+/web/playwright-report/
+/contracts/out/
+/contracts/cache/
+/contracts/broadcast/

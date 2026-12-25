@@ -1,0 +1,1 @@
+"""Lõi nghiệp vụ ThuốcThật."""

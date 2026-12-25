@@ -1,0 +1,19 @@
+{
+  "name": "luong_duoc_thuocthat",
+  "note": "Template luồng dược cho OpenEPCIS testdata-generator: commissioning (ILMD lot/expiry) -> packing (SSCC, Inherit ChildEPCs) -> shipping -> receiving -> unpacking -> dispensing. Script scripts/sinh_su_kien.py dùng template này khi gọi API, và có luồng tất định tương đương khi service không chạy.",
+  "gtin": "08938505012346",
+  "companyPrefix": "8938505",
+  "locations": [
+    {"role": "factory", "sgln": "urn:epc:id:sgln:8938505.00001.0", "gln": "8938505000015"},
+    {"role": "distributor", "sgln": "urn:epc:id:sgln:8938600.00001.0", "gln": "8938600000018"},
+    {"role": "pharmacy", "sgln": "urn:epc:id:sgln:8938700.00001.0", "gln": "8938700000011"}
+  ],
+  "steps": [
+    {"node": "commissioning", "type": "ObjectEvent", "action": "ADD", "bizStep": "commissioning", "ilmd": ["cbvmda:lotNumber", "cbvmda:itemExpirationDate"]},
+    {"node": "packing", "type": "AggregationEvent", "action": "ADD", "bizStep": "packing", "inheritChildEPCs": true},
+    {"node": "shipping", "type": "ObjectEvent", "action": "OBSERVE", "bizStep": "shipping"},
+    {"node": "receiving", "type": "ObjectEvent", "action": "OBSERVE", "bizStep": "receiving"},
+    {"node": "unpacking", "type": "AggregationEvent", "action": "DELETE", "bizStep": "unpacking"},
+    {"node": "dispensing", "type": "ObjectEvent", "action": "OBSERVE", "bizStep": "dispensing"}
+  ]
+}
